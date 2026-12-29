@@ -27,7 +27,7 @@ jobs:
       - name: Build ISO
         run: |
           cd iso
-          sudo ./build.sh "$GITHUB_WORKSPACE/Ksucala.iso"
+          sudo bash ./build.sh "$GITHUB_WORKSPACE/Ksucala.iso"
           ls -lh "$GITHUB_WORKSPACE/Ksucala.iso"
           sha256sum "$GITHUB_WORKSPACE/Ksucala.iso" | tee "$GITHUB_WORKSPACE/Ksucala.iso.sha256"
 
