@@ -1,0 +1,56 @@
+name: Build Ksucala ISO
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release tag (e.g. v0.1.0)"
+        required: true
+        default: "v0.1.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install live-build
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y live-build debootstrap xorriso isolinux \
+            syslinux-common grub-pc-bin grub-efi-amd64-bin mtools \
+            dosfstools debian-archive-keyring squashfs-tools
+
+      - name: Build ISO
+        run: |
+          cd iso
+          sudo ./build.sh "$GITHUB_WORKSPACE/Ksucala.iso"
+          ls -lh "$GITHUB_WORKSPACE/Ksucala.iso"
+          sha256sum "$GITHUB_WORKSPACE/Ksucala.iso" | tee "$GITHUB_WORKSPACE/Ksucala.iso.sha256"
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          cat > release-notes.md <<'EOF'
+          マウスを必要としないキーボード完結UIのLinuxベースOS、最初のリリースです。
+
+          - Debian 13 (trixie) ベースのライブISO（UEFI/BIOS両対応）
+          - 起動すると自動ログインしてSwayデスクトップが立ち上がります
+          - 右下に全キー正方形のJISキーボードマップ（押したキーが光ります）
+          - 日本語ロケール・Asia/Tokyo・fcitx5+Mozc、qutebrowser、Neovim入り
+          - ユーザー名 / パスワード: ksucala / ksucala
+          - インストーラはまだ入っていません（ライブ起動のみ、変更は保存されません）
+
+          試し方（仮想マシン／USB）: docs/try-ksucala.md を参照
+          EOF
+          echo "" >> release-notes.md
+          echo "SHA-256: $(cut -d' ' -f1 Ksucala.iso.sha256)" >> release-notes.md
+          gh release create "$VERSION" Ksucala.iso Ksucala.iso.sha256 \
+            --title "Ksucala $VERSION" \
+            --notes-file release-notes.md \
+            --target "$GITHUB_SHA"
