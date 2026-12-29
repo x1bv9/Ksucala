@@ -1,0 +1,14 @@
+# live-build working directories and artifacts
+iso/cache/
+iso/chroot/
+iso/binary/
+iso/.build/
+iso/*.iso
+iso/*.packages
+iso/*.files
+iso/*.contents
+iso/chroot.files
+iso/chroot.packages.*
+iso/binary.modified_timestamps
+*.iso
+__pycache__/

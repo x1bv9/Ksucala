@@ -1,0 +1,26 @@
+#!/bin/sh
+# Ksucala first-boot setup: make sure the live user exists with the right
+# password and groups, regardless of whether live-config created it.
+# Runs before getty@tty1 (autologin) on every boot; idempotent.
+set -eu
+
+USER_NAME=ksucala
+GROUPS_LIST="sudo,input,video,audio,render,plugdev,netdev"
+
+if ! id "$USER_NAME" >/dev/null 2>&1; then
+    useradd --create-home --shell /bin/bash --groups "$GROUPS_LIST" "$USER_NAME"
+else
+    usermod --append --groups "$GROUPS_LIST" "$USER_NAME"
+fi
+
+echo "$USER_NAME:ksucala" | chpasswd
+
+HOME_DIR=$(getent passwd "$USER_NAME" | cut -d: -f6)
+# If the home was created without /etc/skel (e.g. by live-config in a
+# minimal way), seed the desktop config from skel.
+if [ ! -e "$HOME_DIR/.config/sway/config" ]; then
+    cp -a /etc/skel/. "$HOME_DIR/"
+fi
+mkdir -p "$HOME_DIR/Pictures"
+chown -R "$USER_NAME:$USER_NAME" "$HOME_DIR"
+chmod +x "$HOME_DIR/.local/bin/keyboard_map.py" 2>/dev/null || true

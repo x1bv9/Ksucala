@@ -1,0 +1,34 @@
+#!/bin/sh
+# Ksucala chroot hook: locale, timezone, services.
+set -e
+
+# Japanese locale
+sed -i 's/^# *ja_JP.UTF-8 UTF-8/ja_JP.UTF-8 UTF-8/' /etc/locale.gen
+locale-gen ja_JP.UTF-8
+update-locale LANG=ja_JP.UTF-8
+
+# Timezone
+ln -sf /usr/share/zoneinfo/Asia/Tokyo /etc/localtime
+echo "Asia/Tokyo" > /etc/timezone
+
+# Console keyboard (Japanese layout)
+if [ -x /usr/bin/setupcon ]; then
+    setupcon --save-only || true
+fi
+
+# Branding: identify as Ksucala (Debian-based)
+if [ -f /etc/os-release ]; then
+    sed -i \
+        -e 's/^PRETTY_NAME=.*/PRETTY_NAME="Ksucala (Debian 13 base)"/' \
+        -e 's/^NAME=.*/NAME="Ksucala"/' \
+        -e 's/^ID=.*/ID=ksucala\nID_LIKE=debian/' \
+        /etc/os-release
+    # sed -i under a restrictive umask leaves it 640; it must be world-readable.
+    chmod 644 /etc/os-release
+fi
+
+# Services
+systemctl enable NetworkManager.service
+systemctl enable ksucala-setup.service
+chmod +x /usr/local/sbin/ksucala-setup
+chmod +x /etc/skel/.local/bin/keyboard_map.py || true

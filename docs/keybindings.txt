@@ -1,0 +1,45 @@
+Ksucala キーバインド一覧（Super = Windowsキー）
+============================================
+
+起動
+  Super + Enter        ターミナル
+  Super + D            アプリランチャー（名前を打って Enter）
+  Super + B            ブラウザ（qutebrowser: キーボード操作専用）
+  Super + E            ファイル管理（yazi）
+  Super + C            エディタ（Neovim）
+  Super + /            この一覧を開く
+  Super + Ctrl + K     キーボードマップ表示/非表示
+
+ウィンドウ
+  Super + H/J/K/L      フォーカス移動（←↓↑→）
+  Super + Shift + H/J/K/L  ウィンドウ自体を移動
+  Super + Shift + Q    ウィンドウを閉じる
+  Super + F            全画面
+  Super + V / S        縦分割 / 横分割
+  Super + W            タブ表示
+  Super + Shift + Space  浮動ウィンドウ切替
+  Super + R            リサイズモード（H/J/K/L で調整、Enter で終了）
+
+ワークスペース（仮想デスクトップ）
+  Super + 1〜9, 0      切り替え
+  Super + Shift + 1〜9, 0  ウィンドウを送る
+  Super + Tab          直前のワークスペースへ戻る
+  Super + -            スクラッチパッド表示
+  Super + Shift + -    スクラッチパッドへしまう
+
+その他
+  Print                スクリーンショット保存
+  Shift + Print        スクリーンショットをクリップボードへ
+  Super + N            通知を消す
+  Super + Ctrl + L     画面ロック
+  Super + Shift + C    設定リロード
+  Super + Shift + E    ログアウト
+
+日本語入力
+  半角/全角            fcitx5 + Mozc のオン/オフ
+
+qutebrowser の基本
+  o                    URLを開く        /  ページ内検索
+  f                    リンクに番号を表示してキーで選ぶ
+  H / L                戻る / 進む       d  タブを閉じる
+  J / K                タブ切り替え

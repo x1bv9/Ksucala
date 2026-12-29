@@ -1,0 +1,70 @@
+# Ksucala desktop packages — Debian trixie, amd64
+# Note: yazi is not in Debian, so ranger is the file manager in the ISO
+# (build.sh rewrites the sway config copy inside the ISO accordingly).
+
+# Kernel / firmware (real-hardware support)
+linux-image-amd64
+firmware-linux-free
+firmware-misc-nonfree
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+intel-microcode
+amd64-microcode
+
+# Base system
+systemd
+dbus-user-session
+polkitd
+sudo
+locales
+tzdata
+console-setup
+keyboard-configuration
+ca-certificates
+curl
+less
+procps
+eject
+xdg-user-dirs
+
+# Network / audio
+network-manager
+wpasupplicant
+iw
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+rtkit
+
+# Keyboard-first desktop
+sway
+swaybg
+swaylock
+xwayland
+waybar
+fuzzel
+foot
+mako-notifier
+grim
+wl-clipboard
+brightnessctl
+xdg-desktop-portal-wlr
+
+# Applications
+qutebrowser
+ranger
+neovim
+
+# Japanese input / fonts
+fcitx5
+fcitx5-mozc
+fonts-noto-cjk
+fonts-noto-color-emoji
+
+# Keyboard map overlay runtime
+python3-gi
+gir1.2-gtk-3.0
+gir1.2-gtklayershell-0.1

@@ -1,0 +1,142 @@
+# Ksucala — keyboard-first desktop
+# Sway (Wayland tiling WM). Everything below is operable without a mouse.
+# Press Super + / at any time to open the keybinding cheatsheet.
+
+set $mod Mod4
+set $term foot
+set $menu fuzzel
+set $browser qutebrowser
+set $files foot -e ranger
+set $editor foot -e nvim
+
+font pango:Noto Sans CJK JP 10
+default_border pixel 2
+default_floating_border normal 2
+gaps inner 8
+gaps outer 4
+smart_gaps on
+focus_follows_mouse no
+mouse_warping none
+seat seat0 hide_cursor when-typing enable
+
+# Calm dark theme: blue-grey surfaces, one muted blue accent.
+#            border  bg      text    indicator child_border
+client.focused          #5b8def #1c2333 #e6ebf5 #5b8def #5b8def
+client.focused_inactive #333c4f #161b28 #9aa7bd #333c4f #333c4f
+client.unfocused        #262d3d #12161f #7c879c #262d3d #262d3d
+client.urgent           #e06c75 #2a1a1e #f5e6e8 #e06c75 #e06c75
+
+output * bg #0e1219 solid_color
+
+input type:keyboard {
+    xkb_layout jp
+    repeat_delay 300
+    repeat_rate 40
+}
+
+exec waybar
+exec mako
+exec fcitx5 -d
+exec ~/.local/bin/keyboard_map.py
+
+# ---- Launch ----
+bindsym $mod+Return exec $term
+bindsym $mod+d exec $menu
+bindsym $mod+b exec $browser
+bindsym $mod+e exec $files
+bindsym $mod+c exec $editor
+bindsym $mod+slash exec foot -e less ~/.config/ksucala/keybindings.txt
+bindsym $mod+Ctrl+k exec pkill -USR1 -f 'keyboard_map\.py'
+bindsym $mod+Shift+q kill
+bindsym $mod+Shift+c reload
+bindsym $mod+Ctrl+l exec swaylock -f -c 0e1219
+bindsym $mod+Shift+e exec swaynag -t warning -m 'ログアウトしますか？' -B 'はい' 'swaymsg exit'
+
+# ---- Focus / move (vim keys and arrows both work) ----
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# ---- Layout ----
+bindsym $mod+v splitv
+bindsym $mod+s splith
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+bindsym $mod+w layout tabbed
+bindsym $mod+t layout toggle split
+
+# ---- Workspaces ----
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+bindsym $mod+Tab workspace back_and_forth
+bindsym $mod+Shift+Tab move container to workspace back_and_forth
+
+# ---- Scratchpad (a hidden pocket workspace) ----
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+
+# ---- Resize mode ----
+mode "resize" {
+    bindsym h resize shrink width 20px
+    bindsym j resize grow height 20px
+    bindsym k resize shrink height 20px
+    bindsym l resize grow width 20px
+    bindsym Left resize shrink width 20px
+    bindsym Down resize grow height 20px
+    bindsym Up resize shrink height 20px
+    bindsym Right resize grow width 20px
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+bindsym $mod+r mode "resize"
+
+# ---- Screenshot (full screen only: no mouse selection needed) ----
+bindsym Print exec grim ~/Pictures/screenshot-$(date +%Y%m%d-%H%M%S).png
+bindsym Shift+Print exec grim - | wl-copy
+
+# ---- Media / brightness ----
+bindsym XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
+bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bindsym XF86MonBrightnessUp exec brightnessctl set 5%+
+bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
+
+# Notifications: dismiss from the keyboard
+bindsym $mod+n exec makoctl dismiss
+bindsym $mod+Shift+n exec makoctl dismiss --all
