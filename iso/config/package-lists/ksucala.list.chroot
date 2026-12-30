@@ -39,6 +39,10 @@ pipewire-alsa
 wireplumber
 rtkit
 
+# Graphics drivers (VirtualBox vmwgfx / software rendering fallback)
+libgl1-mesa-dri
+mesa-vulkan-drivers
+
 # Keyboard-first desktop
 sway
 swaybg
