@@ -82,8 +82,8 @@ USBメモリを用意してください。
 |---|---|
 | Super + Enter | ターミナル |
 | Super + D | アプリランチャー（名前を打ってEnter） |
-| Super + B | ブラウザ (qutebrowser) |
-| Super + E | ファイル管理 (ranger) |
+| Super + B | ブラウザ（qutebrowser） |
+| Super + E | ファイル管理（ranger） |
 | Super + / | キーバインド一覧 |
 | Super + H/J/K/L | ウィンドウのフォーカス移動 |
 | Super + 1〜9 | ワークスペース切り替え |
