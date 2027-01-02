@@ -42,6 +42,9 @@ rtkit
 # Graphics drivers (VirtualBox vmwgfx / software rendering fallback)
 libgl1-mesa-dri
 mesa-vulkan-drivers
+# NOTE: virtualbox-guest-utils is NOT in Debian 13 (trixie) stable, so do
+# not add it here -- the ISO build would fail. Shared folders use the
+# in-kernel vboxsf module instead (see ksucala-setup automount).
 
 # Keyboard-first desktop
 sway
