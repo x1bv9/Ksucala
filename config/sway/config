@@ -26,7 +26,7 @@ client.focused_inactive #333c4f #161b28 #9aa7bd #333c4f #333c4f
 client.unfocused        #262d3d #12161f #7c879c #262d3d #262d3d
 client.urgent           #e06c75 #2a1a1e #f5e6e8 #e06c75 #e06c75
 
-output * bg #0e1219 solid_color
+output * bg ~/.config/ksucala/wallpaper.png fill #0e1219
 
 input type:keyboard {
     xkb_layout jp
