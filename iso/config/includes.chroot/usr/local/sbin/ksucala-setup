@@ -24,3 +24,34 @@ fi
 mkdir -p "$HOME_DIR/Pictures"
 chown -R "$USER_NAME:$USER_NAME" "$HOME_DIR"
 chmod +x "$HOME_DIR/.local/bin/keyboard_map.py" 2>/dev/null || true
+
+# VirtualBox shared folder: if running under VirtualBox and the host has a
+# shared folder named "shared", mount it at ~/shared. Debian 13 has no
+# virtualbox-guest-utils package, so use the in-kernel vboxsf module and
+# call mount(2) directly via python3 (no mount.vboxsf helper needed).
+# Any failure (no such share, not VirtualBox) is ignored so boot never
+# breaks. This must stay AFTER the chown -R above, otherwise the mounted
+# host folder's contents would be chowned recursively.
+PRODUCT_NAME=$(cat /sys/class/dmi/id/product_name 2>/dev/null || true)
+case "$PRODUCT_NAME" in
+    *VirtualBox*)
+        SHARE_DIR="$HOME_DIR/shared"
+        mkdir -p "$SHARE_DIR"
+        chown "$USER_NAME:$USER_NAME" "$SHARE_DIR"
+        if ! mountpoint -q "$SHARE_DIR"; then
+            modprobe vboxsf 2>/dev/null || true
+            SHARE_UID=$(id -u "$USER_NAME")
+            SHARE_GID=$(id -g "$USER_NAME")
+            SHARE_DIR="$SHARE_DIR" SHARE_UID="$SHARE_UID" SHARE_GID="$SHARE_GID" \
+            python3 - <<'PYEOF' || true
+import ctypes, os
+libc = ctypes.CDLL("libc.so.6", use_errno=True)
+opts = "uid=%s,gid=%s" % (os.environ["SHARE_UID"], os.environ["SHARE_GID"])
+ret = libc.mount(b"shared", os.environ["SHARE_DIR"].encode(),
+                 b"vboxsf", 0, opts.encode())
+if ret != 0:
+    raise SystemExit(1)
+PYEOF
+        fi
+        ;;
+esac
