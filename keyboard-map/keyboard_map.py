@@ -66,14 +66,14 @@ CSS = """
 window { background: transparent; }
 #board {
     background: rgba(18, 22, 31, 0.92);
-    border: 1px solid #333c4f;
+    border: 1px solid #3a3a3a;
     border-radius: 12px;
     padding: 8px;
 }
 .key {
-    background: #1c2333;
-    color: #c9d4e8;
-    border: 1px solid #333c4f;
+    background: #1a1a1a;
+    color: #d8d8d8;
+    border: 1px solid #3a3a3a;
     border-radius: 6px;
     font-family: "Noto Sans CJK JP", sans-serif;
     font-size: 11px;
@@ -81,13 +81,13 @@ window { background: transparent; }
 }
 .key.small { font-size: 8px; }
 .key.pressed {
-    background: #5b8def;
-    color: #ffffff;
-    border-color: #7aa5f5;
+    background: #e8e8e8;
+    color: #111111;
+    border-color: #111111;
 }
 .key.recent {
-    background: #2c4472;
-    color: #e6ebf5;
+    background: #555555;
+    color: #f2f2f2;
 }
 """
 
