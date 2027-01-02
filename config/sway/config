@@ -21,12 +21,12 @@ seat seat0 hide_cursor when-typing enable
 
 # Calm dark theme: blue-grey surfaces, one muted blue accent.
 #            border  bg      text    indicator child_border
-client.focused          #5b8def #1c2333 #e6ebf5 #5b8def #5b8def
-client.focused_inactive #333c4f #161b28 #9aa7bd #333c4f #333c4f
-client.unfocused        #262d3d #12161f #7c879c #262d3d #262d3d
-client.urgent           #e06c75 #2a1a1e #f5e6e8 #e06c75 #e06c75
+client.focused          #e8e8e8 #1a1a1a #f2f2f2 #e8e8e8 #e8e8e8
+client.focused_inactive #3a3a3a #141414 #a8a8a8 #3a3a3a #3a3a3a
+client.unfocused        #262626 #101010 #8a8a8a #262626 #262626
+client.urgent           #ffffff #222222 #ffffff #ffffff #ffffff
 
-output * bg ~/.config/ksucala/wallpaper.png fill #0e1219
+output * bg ~/.config/ksucala/wallpaper.png fill #050505
 
 input type:keyboard {
     xkb_layout jp
