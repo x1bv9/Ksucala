@@ -30,10 +30,12 @@ cp -r "$PROJECT_DIR/config/sway" "$PROJECT_DIR/config/waybar" \
       "$PROJECT_DIR/config/foot" "$PROJECT_DIR/config/fuzzel" \
       "$SKEL/.config/"
 cp "$PROJECT_DIR/docs/keybindings.txt" "$SKEL/.config/ksucala/keybindings.txt"
+cp "$PROJECT_DIR/assets/wallpaper.png" "$SKEL/.config/ksucala/wallpaper.png"
 cp "$PROJECT_DIR/keyboard-map/keyboard_map.py" "$SKEL/.local/bin/keyboard_map.py"
 chmod +x "$SKEL/.local/bin/keyboard_map.py"
 # yazi is not packaged in Debian; use ranger inside the ISO only.
 sed -i 's/foot -e yazi/foot -e ranger/' "$SKEL/.config/sway/config"
+
 
 # live-build refuses to run if the proxy env vars disagree with apt's
 # config; normalize the env to apt's value when one is configured.
